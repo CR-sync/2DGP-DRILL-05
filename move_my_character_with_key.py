@@ -6,10 +6,11 @@ backPlace = load_image('TUK_GROUND.png')
 characterStand = load_image('character.png')
 characterRun = load_image('animation_sheet.png')
 
-running = True
+running = True      #계속 while문을 돌릴지 결정하는 변수
+moving = False    #캐릭터가 움직이는지 확인하는 변수
 
 def handle_events():
-    global running
+    global running, moving
 
     events = get_events()
     for event in events:
@@ -26,11 +27,11 @@ def handle_events():
                 pass
 
 frame=0
-while True:
+while running:
     clear_canvas()
     backPlace.draw(400,300)
-    if running:
-        characterRun.clip_draw(frame*100,100,100,100,x,300)
+    if moving:
+        characterRun.clip_draw(frame*100,100,100,100,400,300)
     else:
         characterStand.draw(400,300)
     update_canvas()
