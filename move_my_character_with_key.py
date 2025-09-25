@@ -6,7 +6,7 @@ backPlace = load_image('TUK_GROUND.png')
 characterStand = load_image('character.png')
 characterRun = load_image('animation_sheet.png')
 
-running = True
+running = False
 
 def handle_events():
     global running
@@ -21,6 +21,10 @@ def handle_events():
 while True:
     clear_canvas()
     backPlace.draw(400,300)
+    if running:
+        characterRun.clip_draw(100*0,100,100,100,400,300)
+    else:
+        characterStand.draw(400,300)
     update_canvas()
 
 close_canvas()
