@@ -10,7 +10,7 @@ running = True      #계속 while문을 돌릴지 결정하는 변수
 moving = False    #캐릭터가 움직이는지 확인하는 변수
 
 def handle_events():
-    global running, moving
+    global running, moving, dirX, dirY
 
     events = get_events()
     for event in events:
@@ -18,20 +18,27 @@ def handle_events():
             running=False
         elif event.type == SDL_KEYDOWN:
             if event.key == SDLK_RIGHT:
-                pass
+                dirX+=1
+                moving=True
             elif event.key == SDLK_LEFT:
-                pass
+                dirX-=1
+                moving=True
             elif event.key == SDLK_UP:
-                pass
+                dirY+=1
+                moving=True
             elif event.key == SDLK_DOWN:
-                pass
+                dirY-=1
+                moving=True
 
+x=400
+y=300
 frame=0
+dirX=dirY=0
 while running:
     clear_canvas()
     backPlace.draw(400,300)
     if moving:
-        characterRun.clip_draw(frame*100,100,100,100,400,300)
+        characterRun.clip_draw(frame*100,100,100,100,x,y)
     else:
         characterStand.draw(400,300)
     update_canvas()
@@ -41,6 +48,8 @@ while running:
         break
 
     frame=(frame+1)%8
+    x+=dirX*5
+    y+=dirY*5
     delay(0.05)
 
 close_canvas()
