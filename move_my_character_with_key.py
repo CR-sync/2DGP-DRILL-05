@@ -16,14 +16,21 @@ def handle_events():
         if event.type == SDL_QUIT:
             running=False
         elif event.type == SDL_KEYDOWN:
-            pass
+            if event.key == SDLK_RIGHT:
+                pass
+            elif event.key == SDLK_LEFT:
+                pass
+            elif event.key == SDLK_UP:
+                pass
+            elif event.key == SDLK_DOWN:
+                pass
 
 frame=0
 while True:
     clear_canvas()
     backPlace.draw(400,300)
     if running:
-        characterRun.clip_draw(frame*100,100,100,100,400,300)
+        characterRun.clip_draw(frame*100,100,100,100,x,300)
     else:
         characterStand.draw(400,300)
     update_canvas()
