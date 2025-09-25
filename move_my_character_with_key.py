@@ -53,7 +53,7 @@ while running:
     if moving:
         characterRun.clip_draw(frame*100,100,100,100,x,y)
     else:
-        characterStand.draw(400,300)
+        characterStand.draw(x,y)
     update_canvas()
 
     handle_events()
