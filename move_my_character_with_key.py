@@ -29,6 +29,19 @@ def handle_events():
             elif event.key == SDLK_DOWN:
                 dirY-=1
                 moving=True
+        elif event.type == SDL_KEYUP:
+            if event.key == SDLK_RIGHT:
+                dirX-=1
+                moving=False
+            elif event.key == SDLK_LEFT:
+                dirX+=1
+                moving=False
+            elif event.key == SDLK_UP:
+                dirY-=1
+                moving=False
+            elif event.key == SDLK_DOWN:
+                dirY+=1
+                moving=False
 
 x=400
 y=300
