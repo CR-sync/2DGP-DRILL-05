@@ -61,8 +61,13 @@ while running:
         break
 
     frame=(frame+1)%8
-    x+=dirX*5
-    y+=dirY*5
+    if x+dirX*5<40 or x+dirX*5>760:
+        x=x
+    elif y+dirY*5<40 or y+dirY*5>560:
+        y=y
+    else:
+        x+=dirX*5
+        y+=dirY*5
     delay(0.05)
 
 close_canvas()
